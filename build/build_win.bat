@@ -92,7 +92,9 @@ xcopy /e /i /y "%RAIZ%\captures" "%RAIZ%\build\dist\%NOMBRE%\captures" >nul
 
 REM ------------------------------------------------------------------ 6. ZIP
 echo [6/6] Creando el ZIP ...
-powershell -NoProfile -Command "Compress-Archive -Path '%RAIZ%\build\dist\%NOMBRE%' -DestinationPath '%ZIP%' -Force"
+REM Se usa zipfile de Python: Compress-Archive de PowerShell 5 guarda rutas con "\"
+if exist "%ZIP%" del /q "%ZIP%"
+"%VPY%" -c "import shutil, sys; shutil.make_archive(sys.argv[1], 'zip', sys.argv[2], sys.argv[3])" "%RAIZ%\build\Analizador_Sniffer_Windows" "%RAIZ%\build\dist" "%NOMBRE%"
 if errorlevel 1 goto :error
 
 echo.
