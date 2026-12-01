@@ -1,0 +1,52 @@
+# Compila el .exe en una máquina Windows de GitHub (no hace falta tener Windows
+# ni Python) y lo publica como "Release" del repositorio, con un enlace de
+# descarga directo para compartir. Se ejecuta con cada push a main o a mano
+# desde la pestaña "Actions".
+name: Compilar .exe para Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  compilar:
+    runs-on: windows-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Instalar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generar ejecutable y ZIP
+        shell: cmd
+        run: build\build_win.bat
+
+      - name: Guardar el ZIP como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: Analizador_Sniffer_Windows
+          path: build/Analizador_Sniffer_Windows.zip
+
+      - name: Publicar descarga (Release)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.0.${{ github.run_number }}
+          name: Analizador de tráfico de red Sniffer (versión ${{ github.run_number }})
+          make_latest: true
+          files: build/Analizador_Sniffer_Windows.zip
+          body: |
+            **Cómo usarlo en Windows**
+            1. Descarga `Analizador_Sniffer_Windows.zip` y descomprímelo.
+            2. Abre la carpeta y da doble clic en `Analizador de trafico de red Sniffer.exe`.
+            3. Acepta el permiso de Administrador.
+            4. Si te pide Npcap, pulsa «Instalar Npcap» y sigue el asistente (se reinicia solo).
+
+            Si Windows muestra «Windows protegió su PC», pulsa «Más información» → «Ejecutar de todas formas»
+            (el programa no está firmado digitalmente).

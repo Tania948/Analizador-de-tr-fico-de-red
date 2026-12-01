@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+  <class>TarjetaRed</class>
+  <widget class="QFrame" name="TarjetaRed">
+    <property name="geometry">
+      <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>470</width>
+        <height>78</height>
+      </rect>
+    </property>
+    <property name="cursor">
+      <cursorShape>PointingHandCursor</cursorShape>
+    </property>
+    <property name="sizePolicy">
+      <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+      </sizepolicy>
+    </property>
+    <property name="clase" stdset="0">
+      <string notr="true">tarjeta</string>
+    </property>
+    <property name="seleccionada" stdset="0">
+      <string notr="true">false</string>
+    </property>
+    <layout class="QHBoxLayout" name="layoutTarjeta">
+      <property name="spacing">
+        <number>12</number>
+      </property>
+      <property name="leftMargin">
+        <number>10</number>
+      </property>
+      <property name="topMargin">
+        <number>8</number>
+      </property>
+      <property name="rightMargin">
+        <number>10</number>
+      </property>
+      <property name="bottomMargin">
+        <number>8</number>
+      </property>
+      <item>
+        <widget class="QLabel" name="lblIconoTipo">
+          <property name="pixmap">
+            <pixmap resource="../assets/recursos.qrc">:/iconos/red_cable@2x.png</pixmap>
+          </property>
+          <property name="minimumSize">
+            <size>
+              <width>44</width>
+              <height>44</height>
+            </size>
+          </property>
+          <property name="alignment">
+            <set>Qt::AlignCenter</set>
+          </property>
+        </widget>
+      </item>
+      <item>
+        <layout class="QVBoxLayout" name="layoutTextosTarjeta">
+          <property name="spacing">
+            <number>2</number>
+          </property>
+          <item>
+            <layout class="QHBoxLayout" name="layoutNombreTarjeta">
+              <property name="spacing">
+                <number>8</number>
+              </property>
+              <item>
+                <widget class="QLabel" name="lblNombreRed">
+                  <property name="text">
+                    <string>Nombre de la red</string>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <widget class="QLabel" name="lblInsignia">
+                  <property name="text">
+                    <string>más activa</string>
+                  </property>
+                  <property name="sizePolicy">
+                    <sizepolicy hsizetype="Maximum" vsizetype="Maximum">
+                      <horstretch>0</horstretch>
+                      <verstretch>0</verstretch>
+                    </sizepolicy>
+                  </property>
+                  <property name="clase" stdset="0">
+                    <string notr="true">insignia</string>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <spacer name="espaciadorNombreTarjeta">
+                  <property name="orientation">
+                    <enum>Qt::Horizontal</enum>
+                  </property>
+                  <property name="sizeHint" stdset="0">
+                    <size>
+                      <width>20</width>
+                      <height>10</height>
+                    </size>
+                  </property>
+                </spacer>
+              </item>
+            </layout>
+          </item>
+          <item>
+            <widget class="QLabel" name="lblDetalleRed">
+              <property name="text">
+                <string>IP · MAC</string>
+              </property>
+            </widget>
+          </item>
+        </layout>
+      </item>
+      <item>
+        <layout class="QVBoxLayout" name="layoutActividadTarjeta">
+          <property name="spacing">
+            <number>2</number>
+          </property>
+          <item>
+            <widget class="QWidget" name="contenedorGraficaTarjeta">
+              <property name="minimumSize">
+                <size>
+                  <width>130</width>
+                  <height>34</height>
+                </size>
+              </property>
+              <property name="maximumSize">
+                <size>
+                  <width>16777215</width>
+                  <height>40</height>
+                </size>
+              </property>
+              <layout class="QVBoxLayout" name="layoutContenedorGraficaTarjeta">
+                <property name="spacing">
+                  <number>0</number>
+                </property>
+                <property name="leftMargin">
+                  <number>0</number>
+                </property>
+                <property name="topMargin">
+                  <number>0</number>
+                </property>
+                <property name="rightMargin">
+                  <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                  <number>0</number>
+                </property>
+              </layout>
+            </widget>
+          </item>
+          <item>
+            <widget class="QLabel" name="lblRitmo">
+              <property name="text">
+                <string>0 paq/s</string>
+              </property>
+              <property name="alignment">
+                <set>Qt::AlignRight|Qt::AlignVCenter</set>
+              </property>
+            </widget>
+          </item>
+        </layout>
+      </item>
+    </layout>
+  </widget>
+  <resources>
+    <include location="../assets/recursos.qrc"/>
+  </resources>
+  <connections/>
+</ui>

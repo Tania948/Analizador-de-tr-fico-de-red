@@ -1,0 +1,2932 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+  <class>VentanaPrincipal</class>
+  <widget class="QMainWindow" name="VentanaPrincipal">
+    <property name="geometry">
+      <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>1400</width>
+        <height>900</height>
+      </rect>
+    </property>
+    <property name="minimumSize">
+      <size>
+        <width>1000</width>
+        <height>640</height>
+      </size>
+    </property>
+    <property name="windowTitle">
+      <string>Analizador de tráfico de red Sniffer</string>
+    </property>
+    <property name="windowIcon">
+      <iconset resource="../assets/recursos.qrc"><normaloff>:/iconos/computadora.png</normaloff>:/iconos/computadora.png</iconset>
+    </property>
+    <property name="styleSheet">
+      <string notr="true">/* =====================================================================
+   Analizador de tráfico de red Sniffer - hoja de estilos (solo presentación)
+   Fuentes pixel: Silkscreen (títulos) y DotGothic16 (botones)
+   Paleta: Snow #FFF3F2 · Pastel Petal #FFCAE4 · Electric Rose #F10291
+           Dark Raspberry #89235B · Mahogany #3A0F24 · lavanda #CDBEFA
+   ===================================================================== */
+QWidget {
+    color: #3A0F24;
+    font-family: "Segoe UI", "Noto Sans", sans-serif;
+    font-size: 10pt;
+}
+QMainWindow {
+    background-color: #FFF3F2;
+}
+QWidget#centralwidget {
+    background-color: #FFF3F2;
+    background-image: url(:/fondos/puntos.png);
+}
+
+/* ---------- Encabezado ---------- */
+QLabel#lblTituloApp {
+    font-family: "Silkscreen";
+    font-size: 25pt;
+    font-weight: normal;
+    color: #89235B;
+}
+QLabel#lblSubtituloApp {
+    font-family: "DotGothic16";
+    font-size: 12pt;
+    color: #A8336F;
+}
+
+/* ---------- Ventanas retro (cada sección) ---------- */
+QFrame[clase="ventana"] {
+    background-color: #FFFFFF;
+    border: 2px solid #89235B;
+    border-right-width: 5px;
+    border-bottom-width: 5px;
+}
+QWidget[clase="barraTitulo"] {
+    background-color: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+                                      stop:0 #FFB8DA, stop:1 #E3D4FF);
+    border-bottom: 2px solid #89235B;
+}
+QLabel[clase="tituloVentana"] {
+    font-family: "Silkscreen";
+    font-size: 11pt;
+    font-weight: 700;
+    color: #5A1240;
+    background: transparent;
+}
+QWidget[clase="contenido"] {
+    background-color: #FFFFFF;
+}
+QLabel {
+    background: transparent;
+}
+QLabel[clase="etiqueta"] {
+    color: #89235B;
+    font-weight: 700;
+}
+
+/* ---------- Campos ---------- */
+QComboBox, QLineEdit, QSpinBox {
+    background-color: #FFFFFF;
+    color: #3A0F24;
+    border: 2px solid #E3A9C8;
+    border-radius: 0px;
+    padding: 4px 8px;
+    min-height: 22px;
+    selection-background-color: #F10291;
+    selection-color: #FFFFFF;
+}
+QComboBox:hover, QLineEdit:hover, QSpinBox:hover {
+    border-color: #F06AB0;
+}
+QComboBox:focus, QLineEdit:focus, QSpinBox:focus {
+    border-color: #F10291;
+    background-color: #FFFAFC;
+}
+QComboBox:disabled, QLineEdit:disabled, QSpinBox:disabled {
+    background-color: #F7F0F3;
+    color: #9C8792;
+    border-color: #E6D3DD;
+}
+QComboBox::drop-down {
+    border: none;
+    border-left: 2px solid #E3A9C8;
+    width: 24px;
+    background-color: #FFE3F0;
+}
+QComboBox::down-arrow {
+    image: url(:/iconos/flecha_abajo.png);
+    width: 14px;
+    height: 8px;
+}
+QComboBox::down-arrow:disabled, QSpinBox::up-arrow:disabled, QSpinBox::down-arrow:disabled {
+    image: none;
+}
+QComboBox QAbstractItemView {
+    background-color: #FFFFFF;
+    border: 2px solid #89235B;
+    selection-background-color: #FFCAE4;
+    selection-color: #3A0F24;
+    outline: none;
+}
+QLineEdit#txtFiltro {
+    font-family: "Cascadia Mono", "Consolas", "DejaVu Sans Mono", monospace;
+}
+QLineEdit#txtFiltro[valido="false"] {
+    border-color: #D7263D;
+    background-color: #FFE8EC;
+}
+QSpinBox::up-button, QSpinBox::down-button {
+    background-color: #FFE3F0;
+    border-left: 2px solid #E3A9C8;
+    width: 20px;
+}
+QSpinBox::up-button:hover, QSpinBox::down-button:hover {
+    background-color: #FFCAE4;
+}
+QSpinBox::up-arrow {
+    image: url(:/iconos/flecha_arriba.png);
+    width: 10px;
+    height: 6px;
+}
+QSpinBox::down-arrow {
+    image: url(:/iconos/flecha_abajo.png);
+    width: 10px;
+    height: 6px;
+}
+
+/* ---------- Casillas ---------- */
+QCheckBox {
+    spacing: 7px;
+    color: #5A1240;
+}
+QCheckBox::indicator {
+    width: 14px;
+    height: 14px;
+    border: 2px solid #89235B;
+    background-color: #FFFFFF;
+}
+QCheckBox::indicator:hover {
+    background-color: #FFE3F0;
+}
+QCheckBox::indicator:checked {
+    background-color: #F10291;
+    image: url(:/iconos/casilla.png);
+}
+QCheckBox:disabled {
+    color: #B8A5AF;
+}
+
+/* ---------- Botones (con sombra pixelada) ---------- */
+QPushButton {
+    font-family: "DotGothic16";
+    font-size: 12pt;
+    color: #5A1240;
+    background-color: #FFE3F0;
+    border: 2px solid #89235B;
+    border-right-width: 4px;
+    border-bottom-width: 4px;
+    padding: 4px 14px 4px 10px;
+    min-height: 24px;
+}
+QPushButton:hover {
+    background-color: #FFCAE4;
+}
+QPushButton:pressed {
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 4px;
+    border-top-width: 4px;
+}
+QPushButton:disabled {
+    color: #B8A5AF;
+    background-color: #F7F0F3;
+    border-color: #D9C6CF;
+}
+QPushButton#btnIniciar:enabled {
+    background-color: #F10291;
+    color: #FFFFFF;
+}
+QPushButton#btnIniciar:enabled:hover {
+    background-color: #FF2BA6;
+}
+QPushButton#btnDetener:enabled {
+    background-color: #89235B;
+    color: #FFFFFF;
+}
+QPushButton#btnDetener:enabled:hover {
+    background-color: #A12D6D;
+}
+QPushButton#btnGuardarPcap:enabled {
+    background-color: #E3D4FF;
+    color: #3B2775;
+}
+QPushButton#btnGuardarPcap:enabled:hover {
+    background-color: #D3BFFF;
+}
+
+/* ---------- Indicador de estado y contador ---------- */
+QLabel#lblEstado {
+    font-family: "DotGothic16";
+    font-size: 12pt;
+    padding: 3px 12px;
+    border: 2px solid #89235B;
+    background-color: #EEE6FF;
+    color: #4B3A8F;
+}
+QLabel#lblEstado[estado="capturando"] {
+    background-color: #F10291;
+    color: #FFFFFF;
+}
+QLabel#lblEstado[estado="error"] {
+    background-color: #3A0F24;
+    color: #FFCAE4;
+}
+QLabel#lblContador {
+    font-family: "DotGothic16";
+    font-size: 15pt;
+    color: #89235B;
+    padding: 0 4px;
+}
+
+/* ---------- Tabla, árbol y carga útil ---------- */
+QTableView, QTreeWidget {
+    background-color: #FFFFFF;
+    alternate-background-color: #FFF8FB;
+    color: #3A0F24;
+    border: none;
+    gridline-color: #F6D9E7;
+    selection-background-color: #F10291;
+    selection-color: #FFFFFF;
+    outline: none;
+}
+QTableView {
+    font-family: "Cascadia Mono", "Consolas", "DejaVu Sans Mono", monospace;
+    font-size: 9pt;
+}
+QTreeWidget {
+    font-size: 9.5pt;
+}
+QTreeWidget::item {
+    padding: 1px 0;
+}
+QTreeWidget::item:hover, QTableView::item:hover {
+    background-color: #FFE3F0;
+    color: #3A0F24;
+}
+QTreeWidget::item:selected, QTableView::item:selected {
+    background-color: #F10291;
+    color: #FFFFFF;
+}
+QHeaderView::section {
+    font-family: "DotGothic16";
+    font-size: 10.5pt;
+    background-color: #FFE3F0;
+    color: #5A1240;
+    padding: 4px 6px;
+    border: none;
+    border-right: 1px solid #F3B5D2;
+    border-bottom: 2px solid #89235B;
+}
+QPlainTextEdit#txtPayload {
+    font-family: "Cascadia Mono", "Consolas", "DejaVu Sans Mono", monospace;
+    font-size: 9.5pt;
+    background-color: #2B0B20;
+    color: #FFD3E8;
+    border: none;
+    padding: 6px;
+    selection-background-color: #F10291;
+    selection-color: #FFFFFF;
+}
+
+/* ---------- Barras de desplazamiento ---------- */
+QScrollBar:vertical {
+    background: #FFF3F7;
+    width: 14px;
+    border-left: 2px solid #F3C6DB;
+}
+QScrollBar:horizontal {
+    background: #FFF3F7;
+    height: 14px;
+    border-top: 2px solid #F3C6DB;
+}
+QScrollBar::handle:vertical, QScrollBar::handle:horizontal {
+    background: #FFB8DA;
+    border: 2px solid #89235B;
+    min-height: 26px;
+    min-width: 26px;
+}
+QScrollBar::handle:hover {
+    background: #F06AB0;
+}
+QScrollBar::add-line, QScrollBar::sub-line, QScrollBar::add-page, QScrollBar::sub-page {
+    width: 0;
+    height: 0;
+    background: none;
+}
+QPlainTextEdit#txtPayload QScrollBar:vertical, QPlainTextEdit#txtPayload QScrollBar:horizontal {
+    background: #3A1230;
+    border-color: #5A1F49;
+}
+
+/* ---------- Divisores, barra de estado, mensajes ---------- */
+QSplitter::handle {
+    background: transparent;
+}
+QSplitter::handle:hover {
+    background-color: #FFCAE4;
+}
+QStatusBar {
+    background-color: #FFCAE4;
+    color: #5A1240;
+    border-top: 2px solid #89235B;
+}
+QStatusBar QLabel {
+    padding: 0 8px;
+    color: #5A1240;
+}
+QToolTip {
+    background-color: #FFF3F2;
+    color: #3A0F24;
+    border: 2px solid #89235B;
+    padding: 4px;
+}
+QMessageBox, QDialog {
+    background-color: #FFF3F2;
+}
+QMessageBox QLabel {
+    color: #3A0F24;
+}
+QDialogButtonBox QPushButton, QMessageBox QPushButton {
+    font-size: 11pt;
+    min-width: 80px;
+    padding: 4px 12px;
+}
+QProgressBar {
+    border: 2px solid #89235B;
+    background-color: #FFFFFF;
+    color: #5A1240;
+    text-align: center;
+    font-family: "DotGothic16";
+    min-height: 18px;
+}
+QProgressBar::chunk {
+    background-color: #F10291;
+    width: 10px;
+    margin: 2px;
+}
+
+/* ---------- Ventana activa / inactiva (paneles del escritorio) ---------- */
+QWidget[clase="barraTitulo"][activa="false"] {
+    background-color: #F7EAF1;
+    border-bottom: 2px solid #B98AA4;
+}
+QWidget[clase="barraTitulo"][activa="false"] QLabel[clase="tituloVentana"] {
+    color: #A0708C;
+}
+QFrame[clase="ventana"][activa="false"] {
+    border-color: #B98AA4;
+}
+QToolButton[clase="botonTitulo"] {
+    background: transparent;
+    border: none;
+    padding: 0px;
+    margin: 0px;
+}
+QToolButton[clase="botonTitulo"]:hover {
+    background-color: #FFFFFF;
+}
+QToolButton[clase="botonTitulo"]:pressed {
+    padding: 1px 0px 0px 1px;
+}
+QSizeGrip {
+    image: url(:/iconos/agarradera.png);
+    width: 14px;
+    height: 14px;
+}
+
+/* ---------- Menús ---------- */
+QMenuBar {
+    background-color: #FFE3F0;
+    border-bottom: 2px solid #89235B;
+    font-family: "DotGothic16";
+    font-size: 11pt;
+    padding: 2px 6px;
+}
+QMenuBar::item {
+    background: transparent;
+    padding: 4px 12px;
+    color: #5A1240;
+}
+QMenuBar::item:selected, QMenuBar::item:pressed {
+    background-color: #F10291;
+    color: #FFFFFF;
+}
+QMenu {
+    background-color: #FFFFFF;
+    border: 2px solid #89235B;
+    font-family: "DotGothic16";
+    font-size: 11pt;
+    padding: 4px;
+}
+QMenu::item {
+    padding: 5px 26px 5px 10px;
+    color: #3A0F24;
+}
+QMenu::item:selected {
+    background-color: #FFCAE4;
+    color: #3A0F24;
+}
+QMenu::item:disabled {
+    color: #B8A5AF;
+}
+QMenu::separator {
+    height: 2px;
+    background: #F3C6DB;
+    margin: 4px 6px;
+}
+QMenu::indicator:checked {
+    image: url(:/iconos/casilla.png);
+    background-color: #F10291;
+    border: 2px solid #89235B;
+    width: 10px;
+    height: 10px;
+}
+QMenu::indicator:unchecked {
+    background-color: #FFFFFF;
+    border: 2px solid #89235B;
+    width: 10px;
+    height: 10px;
+}
+
+/* ---------- Barra de tareas ---------- */
+QFrame[clase="barraTareas"] {
+    background-color: #FFCAE4;
+    border-top: 2px solid #89235B;
+}
+QToolButton#btnInicio {
+    font-family: "DotGothic16";
+    font-size: 12pt;
+    color: #FFFFFF;
+    background-color: #F10291;
+    border: 2px solid #89235B;
+    border-right-width: 4px;
+    border-bottom-width: 4px;
+    padding: 2px 12px 2px 8px;
+}
+QToolButton#btnInicio:hover, QToolButton#btnInicio:pressed {
+    background-color: #FF2BA6;
+}
+QToolButton#btnInicio::menu-indicator {
+    image: none;
+}
+QToolButton[clase="chip"] {
+    font-family: "DotGothic16";
+    font-size: 11pt;
+    color: #5A1240;
+    background-color: #FFE3F0;
+    border: 2px solid #89235B;
+    border-right-width: 4px;
+    border-bottom-width: 4px;
+    padding: 2px 10px 2px 6px;
+}
+QToolButton[clase="chip"]:hover {
+    background-color: #FFF3F8;
+}
+QToolButton[clase="chip"]:checked {
+    background-color: #FFFFFF;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 4px;
+    border-top-width: 4px;
+}
+QLabel#lblMensaje, QLabel#lblMemoria {
+    color: #5A1240;
+    padding: 0 6px;
+}
+
+/* ---------- Encabezado ---------- */
+QLabel#lblRedActual {
+    font-family: "DotGothic16";
+    font-size: 11pt;
+    color: #5A1240;
+    background-color: #FFFFFF;
+    border: 2px solid #89235B;
+    border-right-width: 4px;
+    border-bottom-width: 4px;
+    padding: 3px 12px;
+}
+
+/* ---------- Estadísticas ---------- */
+QLabel[clase="valorEstadistica"] {
+    font-family: "DotGothic16";
+    font-size: 13pt;
+    color: #89235B;
+}
+QLabel[clase="nombreEstadistica"] {
+    color: #7A4A66;
+    font-size: 9pt;
+}
+QFrame[clase="cajaEstadistica"] {
+    background-color: #FFF6FA;
+    border: 2px dashed #E3A9C8;
+}
+QLabel[clase="subtitulo"] {
+    font-family: "Silkscreen";
+    font-size: 9pt;
+    color: #89235B;
+}
+GraficaActividad {
+    qproperty-colorBarra: #F10291;
+    qproperty-colorBarraSuave: #FFB8DA;
+    qproperty-colorFondo: #FFF8FB;
+    qproperty-colorGuia: #F6D9E7;
+}
+GraficaProtocolos {
+    font-family: "DotGothic16";
+    font-size: 10pt;
+    qproperty-colorTexto: #3A0F24;
+    qproperty-colorPista: #FFF0F7;
+    qproperty-colorBorde: #89235B;
+}
+
+/* ---------- Selector de red ---------- */
+QFrame[clase="tarjeta"] {
+    background-color: #FFFFFF;
+    border: 2px solid #E3A9C8;
+    border-right-width: 4px;
+    border-bottom-width: 4px;
+}
+QFrame[clase="tarjeta"]:hover {
+    border-color: #F06AB0;
+    background-color: #FFFAFC;
+}
+QFrame[clase="tarjeta"][seleccionada="true"] {
+    border-color: #F10291;
+    background-color: #FFF0F7;
+}
+QLabel#lblNombreRed {
+    font-family: "DotGothic16";
+    font-size: 13pt;
+    color: #3A0F24;
+}
+QLabel#lblDetalleRed, QLabel#lblRitmo {
+    color: #7A4A66;
+    font-size: 9pt;
+}
+QLabel[clase="insignia"] {
+    font-family: "DotGothic16";
+    font-size: 10pt;
+    color: #FFFFFF;
+    background-color: #F10291;
+    border: 2px solid #89235B;
+    padding: 0px 8px;
+}
+QFrame[clase="panelInfo"] {
+    background-color: #FFF8FB;
+    border: 2px dashed #E3A9C8;
+}
+QLabel#lblPregunta, QLabel#lblInfoNombre {
+    font-family: "Silkscreen";
+    font-size: 14pt;
+    color: #89235B;
+}
+QLabel#lblAyudaSelector, QLabel#lblInfoDescripcion {
+    color: #7A4A66;
+}
+QLabel[clase="dato"] {
+    font-family: "Cascadia Mono", "Consolas", "DejaVu Sans Mono", monospace;
+    color: #3A0F24;
+}
+QScrollArea, QWidget#contenedorTarjetas {
+    background: transparent;
+    border: none;
+}
+QWidget#contenidoDesplazableEstadisticas {
+    background-color: #FFFFFF;
+}
+QPushButton#btnAnalizar:enabled {
+    background-color: #F10291;
+    color: #FFFFFF;
+}
+QPushButton#btnAnalizar:enabled:hover {
+    background-color: #FF2BA6;
+}
+</string>
+    </property>
+    <widget class="QWidget" name="centralwidget">
+      <layout class="QVBoxLayout" name="layoutCentral">
+        <property name="spacing">
+          <number>6</number>
+        </property>
+        <property name="leftMargin">
+          <number>0</number>
+        </property>
+        <property name="topMargin">
+          <number>8</number>
+        </property>
+        <property name="rightMargin">
+          <number>0</number>
+        </property>
+        <property name="bottomMargin">
+          <number>0</number>
+        </property>
+        <item>
+          <layout class="QHBoxLayout" name="layoutEncabezado">
+            <property name="spacing">
+              <number>12</number>
+            </property>
+            <property name="leftMargin">
+              <number>4</number>
+            </property>
+            <property name="topMargin">
+              <number>0</number>
+            </property>
+            <property name="rightMargin">
+              <number>4</number>
+            </property>
+            <property name="bottomMargin">
+              <number>0</number>
+            </property>
+            <item>
+              <widget class="QLabel" name="lblLogo">
+                <property name="pixmap">
+                  <pixmap resource="../assets/recursos.qrc">:/iconos/computadora.png</pixmap>
+                </property>
+              </widget>
+            </item>
+            <item>
+              <layout class="QVBoxLayout" name="layoutTitulos">
+                <property name="spacing">
+                  <number>0</number>
+                </property>
+                <item>
+                  <widget class="QLabel" name="lblTituloApp">
+                    <property name="textFormat">
+                      <enum>Qt::RichText</enum>
+                    </property>
+                    <property name="text">
+                      <string>ANALIZADOR DE TRÁFICO DE RED &lt;span style="color:#F10291;"&gt;SNIFFER&lt;/span&gt;</string>
+                    </property>
+                  </widget>
+                </item>
+                <item>
+                  <widget class="QLabel" name="lblSubtituloApp">
+                    <property name="text">
+                      <string>captura · filtra · analiza  —  Python + Scapy</string>
+                    </property>
+                  </widget>
+                </item>
+              </layout>
+            </item>
+            <item>
+              <spacer name="espaciadorEncabezado">
+                <property name="orientation">
+                  <enum>Qt::Horizontal</enum>
+                </property>
+                <property name="sizeHint" stdset="0">
+                  <size>
+                    <width>20</width>
+                    <height>10</height>
+                  </size>
+                </property>
+              </spacer>
+            </item>
+            <item>
+              <widget class="QLabel" name="lblRedActual">
+                <property name="text">
+                  <string>Sin red elegida</string>
+                </property>
+                <property name="sizePolicy">
+                  <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+                    <horstretch>0</horstretch>
+                    <verstretch>0</verstretch>
+                  </sizepolicy>
+                </property>
+                <property name="toolTip">
+                  <string>Red que se está analizando</string>
+                </property>
+              </widget>
+            </item>
+          </layout>
+        </item>
+        <item>
+          <widget class="QMdiArea" name="areaEscritorio">
+            <property name="imagenFondo" stdset="0">
+              <string notr="true">:/fondos/puntos.png</string>
+            </property>
+            <property name="verticalScrollBarPolicy">
+              <enum>Qt::ScrollBarAlwaysOff</enum>
+            </property>
+            <property name="horizontalScrollBarPolicy">
+              <enum>Qt::ScrollBarAlwaysOff</enum>
+            </property>
+            <property name="frameShape">
+              <enum>QFrame::NoFrame</enum>
+            </property>
+          </widget>
+        </item>
+        <item>
+          <widget class="QFrame" name="barraTareas">
+            <property name="clase" stdset="0">
+              <string notr="true">barraTareas</string>
+            </property>
+            <layout class="QHBoxLayout" name="layoutBarraTareas">
+              <property name="spacing">
+                <number>8</number>
+              </property>
+              <property name="leftMargin">
+                <number>8</number>
+              </property>
+              <property name="topMargin">
+                <number>5</number>
+              </property>
+              <property name="rightMargin">
+                <number>8</number>
+              </property>
+              <property name="bottomMargin">
+                <number>5</number>
+              </property>
+              <item>
+                <widget class="QToolButton" name="btnInicio">
+                  <property name="text">
+                    <string>Paneles</string>
+                  </property>
+                  <property name="icon">
+                    <iconset resource="../assets/recursos.qrc"><normaloff>:/iconos/actualizar.png</normaloff>:/iconos/actualizar.png</iconset>
+                  </property>
+                  <property name="iconSize">
+                    <size>
+                      <width>26</width>
+                      <height>26</height>
+                    </size>
+                  </property>
+                  <property name="toolButtonStyle">
+                    <enum>Qt::ToolButtonTextBesideIcon</enum>
+                  </property>
+                  <property name="popupMode">
+                    <enum>QToolButton::InstantPopup</enum>
+                  </property>
+                  <property name="toolTip">
+                    <string>Abrir, cerrar u ordenar los paneles</string>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <widget class="QWidget" name="contenedorChips">
+                  <layout class="QHBoxLayout" name="layoutChips">
+                    <property name="spacing">
+                      <number>6</number>
+                    </property>
+                    <property name="leftMargin">
+                      <number>0</number>
+                    </property>
+                    <property name="topMargin">
+                      <number>0</number>
+                    </property>
+                    <property name="rightMargin">
+                      <number>0</number>
+                    </property>
+                    <property name="bottomMargin">
+                      <number>0</number>
+                    </property>
+                  </layout>
+                </widget>
+              </item>
+              <item>
+                <spacer name="espaciadorTareas">
+                  <property name="orientation">
+                    <enum>Qt::Horizontal</enum>
+                  </property>
+                  <property name="sizeHint" stdset="0">
+                    <size>
+                      <width>20</width>
+                      <height>10</height>
+                    </size>
+                  </property>
+                </spacer>
+              </item>
+              <item>
+                <widget class="QLabel" name="lblMensaje">
+                  <property name="text">
+                    <string/>
+                  </property>
+                </widget>
+              </item>
+              <item>
+                <widget class="QLabel" name="lblMemoria">
+                  <property name="text">
+                    <string/>
+                  </property>
+                </widget>
+              </item>
+            </layout>
+          </widget>
+        </item>
+        <item>
+          <widget class="QStackedWidget" name="pilaPaneles">
+            <property name="toolTip">
+              <string>Paneles del escritorio: en ejecución, Python los convierte en ventanas movibles</string>
+            </property>
+            <widget class="QWidget" name="paginaConfiguracion">
+              <layout class="QVBoxLayout" name="layoutPaginaConfiguracion">
+                <property name="leftMargin">
+                  <number>0</number>
+                </property>
+                <property name="topMargin">
+                  <number>0</number>
+                </property>
+                <property name="rightMargin">
+                  <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                  <number>0</number>
+                </property>
+                <item>
+                  <widget class="QFrame" name="panelConfiguracion">
+                    <property name="clase" stdset="0">
+                      <string notr="true">ventana</string>
+                    </property>
+                    <property name="activa" stdset="0">
+                      <string notr="true">true</string>
+                    </property>
+                    <property name="nombreCorto" stdset="0">
+                      <string>Captura</string>
+                    </property>
+                    <layout class="QVBoxLayout" name="layoutPanelConfiguracion">
+                      <property name="spacing">
+                        <number>0</number>
+                      </property>
+                      <property name="leftMargin">
+                        <number>0</number>
+                      </property>
+                      <property name="topMargin">
+                        <number>0</number>
+                      </property>
+                      <property name="rightMargin">
+                        <number>0</number>
+                      </property>
+                      <property name="bottomMargin">
+                        <number>0</number>
+                      </property>
+                      <item>
+                        <widget class="QWidget" name="barraConfiguracion">
+                          <property name="clase" stdset="0">
+                            <string notr="true">barraTitulo</string>
+                          </property>
+                          <property name="activa" stdset="0">
+                            <string notr="true">true</string>
+                          </property>
+                          <property name="cursor">
+                            <cursorShape>SizeAllCursor</cursorShape>
+                          </property>
+                          <layout class="QHBoxLayout" name="layoutBarraConfiguracion">
+                            <property name="spacing">
+                              <number>6</number>
+                            </property>
+                            <property name="leftMargin">
+                              <number>8</number>
+                            </property>
+                            <property name="topMargin">
+                              <number>3</number>
+                            </property>
+                            <property name="rightMargin">
+                              <number>6</number>
+                            </property>
+                            <property name="bottomMargin">
+                              <number>3</number>
+                            </property>
+                            <item>
+                              <widget class="QLabel" name="lblIconoConfiguracion">
+                                <property name="pixmap">
+                                  <pixmap resource="../assets/recursos.qrc">:/iconos/panel_configuracion.png</pixmap>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QLabel" name="lblTituloConfiguracion">
+                                <property name="text">
+                                  <string>1. Configuración de captura</string>
+                                </property>
+                                <property name="sizePolicy">
+                                  <sizepolicy hsizetype="Ignored" vsizetype="Preferred">
+                                    <horstretch>1</horstretch>
+                                    <verstretch>0</verstretch>
+                                  </sizepolicy>
+                                </property>
+                                <property name="clase" stdset="0">
+                                  <string notr="true">tituloVentana</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <spacer name="espaciadorBarraConfiguracion">
+                                <property name="orientation">
+                                  <enum>Qt::Horizontal</enum>
+                                </property>
+                                <property name="sizeHint" stdset="0">
+                                  <size>
+                                    <width>20</width>
+                                    <height>10</height>
+                                  </size>
+                                </property>
+                              </spacer>
+                            </item>
+                            <item>
+                              <widget class="QToolButton" name="btnMinimizarConfiguracion">
+                                <property name="icon">
+                                  <iconset resource="../assets/recursos.qrc"><normaloff>:/iconos/boton_minimizar.png</normaloff>:/iconos/boton_minimizar.png</iconset>
+                                </property>
+                                <property name="iconSize">
+                                  <size>
+                                    <width>18</width>
+                                    <height>18</height>
+                                  </size>
+                                </property>
+                                <property name="toolTip">
+                                  <string>Minimizar a la barra de tareas</string>
+                                </property>
+                                <property name="autoRaise">
+                                  <bool>true</bool>
+                                </property>
+                                <property name="cursor">
+                                  <cursorShape>PointingHandCursor</cursorShape>
+                                </property>
+                                <property name="clase" stdset="0">
+                                  <string notr="true">botonTitulo</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QToolButton" name="btnMaximizarConfiguracion">
+                                <property name="iconoAlterno" stdset="0">
+                                  <string notr="true">:/iconos/boton_restaurar.png</string>
+                                </property>
+                                <property name="icon">
+                                  <iconset resource="../assets/recursos.qrc"><normaloff>:/iconos/boton_maximizar.png</normaloff>:/iconos/boton_maximizar.png</iconset>
+                                </property>
+                                <property name="iconSize">
+                                  <size>
+                                    <width>18</width>
+                                    <height>18</height>
+                                  </size>
+                                </property>
+                                <property name="toolTip">
+                                  <string>Maximizar / restaurar</string>
+                                </property>
+                                <property name="autoRaise">
+                                  <bool>true</bool>
+                                </property>
+                                <property name="cursor">
+                                  <cursorShape>PointingHandCursor</cursorShape>
+                                </property>
+                                <property name="clase" stdset="0">
+                                  <string notr="true">botonTitulo</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QToolButton" name="btnCerrarConfiguracion">
+                                <property name="icon">
+                                  <iconset resource="../assets/recursos.qrc"><normaloff>:/iconos/boton_cerrar.png</normaloff>:/iconos/boton_cerrar.png</iconset>
+                                </property>
+                                <property name="iconSize">
+                                  <size>
+                                    <width>18</width>
+                                    <height>18</height>
+                                  </size>
+                                </property>
+                                <property name="toolTip">
+                                  <string>Cerrar (se reabre desde Ver o Paneles)</string>
+                                </property>
+                                <property name="autoRaise">
+                                  <bool>true</bool>
+                                </property>
+                                <property name="cursor">
+                                  <cursorShape>PointingHandCursor</cursorShape>
+                                </property>
+                                <property name="clase" stdset="0">
+                                  <string notr="true">botonTitulo</string>
+                                </property>
+                              </widget>
+                            </item>
+                          </layout>
+                        </widget>
+                      </item>
+                      <item>
+                        <widget class="QWidget" name="contenidoConfiguracion">
+                          <property name="clase" stdset="0">
+                            <string notr="true">contenido</string>
+                          </property>
+                          <layout class="QVBoxLayout" name="layoutContenidoConfiguracion">
+                            <property name="spacing">
+                              <number>8</number>
+                            </property>
+                            <property name="leftMargin">
+                              <number>12</number>
+                            </property>
+                            <property name="topMargin">
+                              <number>10</number>
+                            </property>
+                            <property name="rightMargin">
+                              <number>12</number>
+                            </property>
+                            <property name="bottomMargin">
+                              <number>10</number>
+                            </property>
+                            <item>
+                              <layout class="QHBoxLayout" name="layoutFilaInterfaz">
+                                <property name="spacing">
+                                  <number>8</number>
+                                </property>
+                                <item>
+                                  <widget class="QLabel" name="lblTituloInterfaz">
+                                    <property name="text">
+                                      <string>Interfaz de red</string>
+                                    </property>
+                                    <property name="minimumSize">
+                                      <size>
+                                        <width>96</width>
+                                        <height>0</height>
+                                      </size>
+                                    </property>
+                                    <property name="clase" stdset="0">
+                                      <string notr="true">etiqueta</string>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item>
+                                  <widget class="QComboBox" name="cmbInterfaz">
+                                    <property name="sizePolicy">
+                                      <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+                                        <horstretch>1</horstretch>
+                                        <verstretch>0</verstretch>
+                                      </sizepolicy>
+                                    </property>
+                                    <property name="toolTip">
+                                      <string>Tarjeta de red en la que se realizará la captura</string>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item>
+                                  <widget class="QPushButton" name="btnElegirRed">
+                                    <property name="text">
+                                      <string>Elegir red</string>
+                                    </property>
+                                    <property name="icon">
+                                      <iconset resource="../assets/recursos.qrc"><normaloff>:/iconos/red_inalambrica.png</normaloff>:/iconos/red_inalambrica.png</iconset>
+                                    </property>
+                                    <property name="iconSize">
+                                      <size>
+                                        <width>24</width>
+                                        <height>24</height>
+                                      </size>
+                                    </property>
+                                    <property name="cursor">
+                                      <cursorShape>PointingHandCursor</cursorShape>
+                                    </property>
+                                    <property name="toolTip">
+                                      <string>Ver todas las redes con su tráfico en vivo y elegir una</string>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item>
+                                  <widget class="QPushButton" name="btnActualizarInterfaces">
+                                    <property name="text">
+                                      <string>Actualizar</string>
+                                    </property>
+                                    <property name="icon">
+                                      <iconset resource="../assets/recursos.qrc"><normaloff>:/iconos/actualizar.png</normaloff>:/iconos/actualizar.png</iconset>
+                                    </property>
+                                    <property name="iconSize">
+                                      <size>
+                                        <width>26</width>
+                                        <height>26</height>
+                                      </size>
+                                    </property>
+                                    <property name="cursor">
+                                      <cursorShape>PointingHandCursor</cursorShape>
+                                    </property>
+                                    <property name="toolTip">
+                                      <string>Volver a detectar las interfaces de red</string>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item>
+                                  <spacer name="espaciadorInterfaz">
+                                    <property name="orientation">
+                                      <enum>Qt::Horizontal</enum>
+                                    </property>
+                                    <property name="sizeType">
+                                      <enum>QSizePolicy::Fixed</enum>
+                                    </property>
+                                    <property name="sizeHint" stdset="0">
+                                      <size>
+                                        <width>12</width>
+                                        <height>10</height>
+                                      </size>
+                                    </property>
+                                  </spacer>
+                                </item>
+                                <item>
+                                  <widget class="QLabel" name="lblIconoEstado">
+                                    <property name="pixmap">
+                                      <pixmap resource="../assets/recursos.qrc">:/iconos/corazon_vacio.png</pixmap>
+                                    </property>
+                                    <property name="toolTip">
+                                      <string>Indicador de estado del sniffer</string>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item>
+                                  <widget class="QLabel" name="lblEstado">
+                                    <property name="minimumSize">
+                                      <size>
+                                        <width>150</width>
+                                        <height>30</height>
+                                      </size>
+                                    </property>
+                                    <property name="text">
+                                      <string>Detenido</string>
+                                    </property>
+                                    <property name="alignment">
+                                      <set>Qt::AlignCenter</set>
+                                    </property>
+                                    <property name="estado" stdset="0">
+                                      <string notr="true">detenido</string>
+                                    </property>
+                                    <property name="toolTip">
+                                      <string>Indicador de estado del sniffer</string>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item>
+                                  <widget class="QLabel" name="lblContador">
+                                    <property name="minimumSize">
+                                      <size>
+                                        <width>150</width>
+                                        <height>0</height>
+                                      </size>
+                                    </property>
+                                    <property name="text">
+                                      <string>Paquetes: 0</string>
+                                    </property>
+                                    <property name="alignment">
+                                      <set>Qt::AlignRight|Qt::AlignVCenter</set>
+                                    </property>
+                                    <property name="toolTip">
+                                      <string>Total de paquetes capturados</string>
+                                    </property>
+                                  </widget>
+                                </item>
+                              </layout>
+                            </item>
+                            <item>
+                              <layout class="QHBoxLayout" name="layoutFilaFiltro">
+                                <property name="spacing">
+                                  <number>8</number>
+                                </property>
+                                <item>
+                                  <widget class="QLabel" name="lblTituloFiltro">
+                                    <property name="text">
+                                      <string>Filtro BPF</string>
+                                    </property>
+                                    <property name="minimumSize">
+                                      <size>
+                                        <width>96</width>
+                                        <height>0</height>
+                                      </size>
+                                    </property>
+                                    <property name="clase" stdset="0">
+                                      <string notr="true">etiqueta</string>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item>
+                                  <widget class="QComboBox" name="cmbFiltroPredefinido">
+                                    <property name="minimumSize">
+                                      <size>
+                                        <width>250</width>
+                                        <height>0</height>
+                                      </size>
+                                    </property>
+                                    <property name="toolTip">
+                                      <string>Filtros predefinidos (puedes editarlos en el campo de la derecha)</string>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item>
+                                  <widget class="QLineEdit" name="txtFiltro">
+                                    <property name="toolTip">
+                                      <string>Expresión BPF que se aplica DURANTE la captura (parámetro filter= de sniff)</string>
+                                    </property>
+                                    <property name="placeholderText">
+                                      <string>Vacío = capturar todo.  Ej.: tcp port 443 · udp port 53 · icmp · host 192.168.1.10</string>
+                                    </property>
+                                    <property name="clearButtonEnabled">
+                                      <bool>true</bool>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item>
+                                  <widget class="QPushButton" name="btnValidarFiltro">
+                                    <property name="text">
+                                      <string>Validar</string>
+                                    </property>
+                                    <property name="icon">
+                                      <iconset resource="../assets/recursos.qrc"><normaloff>:/iconos/validar.png</normaloff>:/iconos/validar.png</iconset>
+                                    </property>
+                                    <property name="iconSize">
+                                      <size>
+                                        <width>24</width>
+                                        <height>24</height>
+                                      </size>
+                                    </property>
+                                    <property name="cursor">
+                                      <cursorShape>PointingHandCursor</cursorShape>
+                                    </property>
+                                    <property name="toolTip">
+                                      <string>Comprobar la sintaxis del filtro BPF sin iniciar la captura</string>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item>
+                                  <widget class="QCheckBox" name="chkPromiscuo">
+                                    <property name="text">
+                                      <string>Modo promiscuo</string>
+                                    </property>
+                                    <property name="checked">
+                                      <bool>true</bool>
+                                    </property>
+                                    <property name="toolTip">
+                                      <string>Modo promiscuo: la tarjeta también acepta tramas dirigidas a otros equipos.
+Sirve para demostrar la pregunta 2 de la defensa (captura normal vs. promiscua).</string>
+                                    </property>
+                                  </widget>
+                                </item>
+                              </layout>
+                            </item>
+                            <item>
+                              <layout class="QHBoxLayout" name="layoutFilaBotones">
+                                <property name="spacing">
+                                  <number>10</number>
+                                </property>
+                                <item>
+                                  <widget class="QPushButton" name="btnIniciar">
+                                    <property name="text">
+                                      <string>Iniciar</string>
+                                    </property>
+                                    <property name="icon">
+                                      <iconset resource="../assets/recursos.qrc"><normaloff>:/iconos/iniciar.png</normaloff>:/iconos/iniciar.png</iconset>
+                                    </property>
+                                    <property name="iconSize">
+                                      <size>
+                                        <width>24</width>
+                                        <height>24</height>
+                                      </size>
+                                    </property>
+                                    <property name="cursor">
+                                      <cursorShape>PointingHandCursor</cursorShape>
+                                    </property>
+                                    <property name="toolTip">
+                                      <string>Comenzar la captura (F5)</string>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item>
+                                  <widget class="QPushButton" name="btnDetener">
+                                    <property name="text">
+                                      <string>Detener</string>
+                                    </property>
+                                    <property name="icon">
+                                      <iconset resource="../assets/recursos.qrc"><normaloff>:/iconos/detener.png</normaloff>:/iconos/detener.png</iconset>
+                                    </property>
+                                    <property name="iconSize">
+                                      <size>
+                                        <width>24</width>
+                                        <height>24</height>
+                                      </size>
+                                    </property>
+                                    <property name="cursor">
+                                      <cursorShape>PointingHandCursor</cursorShape>
+                                    </property>
+                                    <property name="enabled">
+                                      <bool>false</bool>
+                                    </property>
+                                    <property name="toolTip">
+                                      <string>Finalizar la captura (F6)</string>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item>
+                                  <widget class="QPushButton" name="btnLimpiar">
+                                    <property name="text">
+                                      <string>Limpiar</string>
+                                    </property>
+                                    <property name="icon">
+                                      <iconset resource="../assets/recursos.qrc"><normaloff>:/iconos/limpiar.png</normaloff>:/iconos/limpiar.png</iconset>
+                                    </property>
+                                    <property name="iconSize">
+                                      <size>
+                                        <width>24</width>
+                                        <height>24</height>
+                                      </size>
+                                    </property>
+                                    <property name="cursor">
+                                      <cursorShape>PointingHandCursor</cursorShape>
+                                    </property>
+                                    <property name="toolTip">
+                                      <string>Borrar la tabla y los paquetes en memoria</string>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item>
+                                  <widget class="QPushButton" name="btnGuardarPcap">
+                                    <property name="text">
+                                      <string>Guardar PCAP</string>
+                                    </property>
+                                    <property name="icon">
+                                      <iconset resource="../assets/recursos.qrc"><normaloff>:/iconos/guardar.png</normaloff>:/iconos/guardar.png</iconset>
+                                    </property>
+                                    <property name="iconSize">
+                                      <size>
+                                        <width>24</width>
+                                        <height>24</height>
+                                      </size>
+                                    </property>
+                                    <property name="cursor">
+                                      <cursorShape>PointingHandCursor</cursorShape>
+                                    </property>
+                                    <property name="enabled">
+                                      <bool>false</bool>
+                                    </property>
+                                    <property name="toolTip">
+                                      <string>Almacenar los paquetes en un archivo .pcap (Ctrl+S)</string>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item>
+                                  <spacer name="espaciadorBotones">
+                                    <property name="orientation">
+                                      <enum>Qt::Horizontal</enum>
+                                    </property>
+                                    <property name="sizeHint" stdset="0">
+                                      <size>
+                                        <width>20</width>
+                                        <height>10</height>
+                                      </size>
+                                    </property>
+                                  </spacer>
+                                </item>
+                                <item>
+                                  <widget class="QLabel" name="lblTituloLimite">
+                                    <property name="text">
+                                      <string>Máx. paquetes en memoria</string>
+                                    </property>
+                                    <property name="clase" stdset="0">
+                                      <string notr="true">etiqueta</string>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item>
+                                  <widget class="QSpinBox" name="spnLimiteMemoria">
+                                    <property name="toolTip">
+                                      <string>Solo se conservan los últimos N paquetes para mostrarlos y exportarlos a PCAP</string>
+                                    </property>
+                                    <property name="minimum">
+                                      <number>100</number>
+                                    </property>
+                                    <property name="maximum">
+                                      <number>500000</number>
+                                    </property>
+                                    <property name="singleStep">
+                                      <number>1000</number>
+                                    </property>
+                                    <property name="value">
+                                      <number>10000</number>
+                                    </property>
+                                    <property name="minimumSize">
+                                      <size>
+                                        <width>100</width>
+                                        <height>0</height>
+                                      </size>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item>
+                                  <widget class="QCheckBox" name="chkAutoDesplazar">
+                                    <property name="text">
+                                      <string>Seguir al último paquete</string>
+                                    </property>
+                                    <property name="checked">
+                                      <bool>true</bool>
+                                    </property>
+                                  </widget>
+                                </item>
+                              </layout>
+                            </item>
+                          </layout>
+                        </widget>
+                      </item>
+                    </layout>
+                  </widget>
+                </item>
+              </layout>
+            </widget>
+            <widget class="QWidget" name="paginaPaquetes">
+              <layout class="QVBoxLayout" name="layoutPaginaPaquetes">
+                <property name="leftMargin">
+                  <number>0</number>
+                </property>
+                <property name="topMargin">
+                  <number>0</number>
+                </property>
+                <property name="rightMargin">
+                  <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                  <number>0</number>
+                </property>
+                <item>
+                  <widget class="QFrame" name="panelPaquetes">
+                    <property name="clase" stdset="0">
+                      <string notr="true">ventana</string>
+                    </property>
+                    <property name="activa" stdset="0">
+                      <string notr="true">true</string>
+                    </property>
+                    <property name="nombreCorto" stdset="0">
+                      <string>Paquetes</string>
+                    </property>
+                    <layout class="QVBoxLayout" name="layoutPanelPaquetes">
+                      <property name="spacing">
+                        <number>0</number>
+                      </property>
+                      <property name="leftMargin">
+                        <number>0</number>
+                      </property>
+                      <property name="topMargin">
+                        <number>0</number>
+                      </property>
+                      <property name="rightMargin">
+                        <number>0</number>
+                      </property>
+                      <property name="bottomMargin">
+                        <number>0</number>
+                      </property>
+                      <item>
+                        <widget class="QWidget" name="barraPaquetes">
+                          <property name="clase" stdset="0">
+                            <string notr="true">barraTitulo</string>
+                          </property>
+                          <property name="activa" stdset="0">
+                            <string notr="true">true</string>
+                          </property>
+                          <property name="cursor">
+                            <cursorShape>SizeAllCursor</cursorShape>
+                          </property>
+                          <layout class="QHBoxLayout" name="layoutBarraPaquetes">
+                            <property name="spacing">
+                              <number>6</number>
+                            </property>
+                            <property name="leftMargin">
+                              <number>8</number>
+                            </property>
+                            <property name="topMargin">
+                              <number>3</number>
+                            </property>
+                            <property name="rightMargin">
+                              <number>6</number>
+                            </property>
+                            <property name="bottomMargin">
+                              <number>3</number>
+                            </property>
+                            <item>
+                              <widget class="QLabel" name="lblIconoPaquetes">
+                                <property name="pixmap">
+                                  <pixmap resource="../assets/recursos.qrc">:/iconos/panel_paquetes.png</pixmap>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QLabel" name="lblTituloPaquetes">
+                                <property name="text">
+                                  <string>2. Listado de paquetes</string>
+                                </property>
+                                <property name="sizePolicy">
+                                  <sizepolicy hsizetype="Ignored" vsizetype="Preferred">
+                                    <horstretch>1</horstretch>
+                                    <verstretch>0</verstretch>
+                                  </sizepolicy>
+                                </property>
+                                <property name="clase" stdset="0">
+                                  <string notr="true">tituloVentana</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <spacer name="espaciadorBarraPaquetes">
+                                <property name="orientation">
+                                  <enum>Qt::Horizontal</enum>
+                                </property>
+                                <property name="sizeHint" stdset="0">
+                                  <size>
+                                    <width>20</width>
+                                    <height>10</height>
+                                  </size>
+                                </property>
+                              </spacer>
+                            </item>
+                            <item>
+                              <widget class="QToolButton" name="btnMinimizarPaquetes">
+                                <property name="icon">
+                                  <iconset resource="../assets/recursos.qrc"><normaloff>:/iconos/boton_minimizar.png</normaloff>:/iconos/boton_minimizar.png</iconset>
+                                </property>
+                                <property name="iconSize">
+                                  <size>
+                                    <width>18</width>
+                                    <height>18</height>
+                                  </size>
+                                </property>
+                                <property name="toolTip">
+                                  <string>Minimizar a la barra de tareas</string>
+                                </property>
+                                <property name="autoRaise">
+                                  <bool>true</bool>
+                                </property>
+                                <property name="cursor">
+                                  <cursorShape>PointingHandCursor</cursorShape>
+                                </property>
+                                <property name="clase" stdset="0">
+                                  <string notr="true">botonTitulo</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QToolButton" name="btnMaximizarPaquetes">
+                                <property name="iconoAlterno" stdset="0">
+                                  <string notr="true">:/iconos/boton_restaurar.png</string>
+                                </property>
+                                <property name="icon">
+                                  <iconset resource="../assets/recursos.qrc"><normaloff>:/iconos/boton_maximizar.png</normaloff>:/iconos/boton_maximizar.png</iconset>
+                                </property>
+                                <property name="iconSize">
+                                  <size>
+                                    <width>18</width>
+                                    <height>18</height>
+                                  </size>
+                                </property>
+                                <property name="toolTip">
+                                  <string>Maximizar / restaurar</string>
+                                </property>
+                                <property name="autoRaise">
+                                  <bool>true</bool>
+                                </property>
+                                <property name="cursor">
+                                  <cursorShape>PointingHandCursor</cursorShape>
+                                </property>
+                                <property name="clase" stdset="0">
+                                  <string notr="true">botonTitulo</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QToolButton" name="btnCerrarPaquetes">
+                                <property name="icon">
+                                  <iconset resource="../assets/recursos.qrc"><normaloff>:/iconos/boton_cerrar.png</normaloff>:/iconos/boton_cerrar.png</iconset>
+                                </property>
+                                <property name="iconSize">
+                                  <size>
+                                    <width>18</width>
+                                    <height>18</height>
+                                  </size>
+                                </property>
+                                <property name="toolTip">
+                                  <string>Cerrar (se reabre desde Ver o Paneles)</string>
+                                </property>
+                                <property name="autoRaise">
+                                  <bool>true</bool>
+                                </property>
+                                <property name="cursor">
+                                  <cursorShape>PointingHandCursor</cursorShape>
+                                </property>
+                                <property name="clase" stdset="0">
+                                  <string notr="true">botonTitulo</string>
+                                </property>
+                              </widget>
+                            </item>
+                          </layout>
+                        </widget>
+                      </item>
+                      <item>
+                        <widget class="QWidget" name="contenidoPaquetes">
+                          <property name="clase" stdset="0">
+                            <string notr="true">contenido</string>
+                          </property>
+                          <layout class="QVBoxLayout" name="layoutContenidoPaquetes">
+                            <property name="spacing">
+                              <number>8</number>
+                            </property>
+                            <property name="leftMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="topMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="rightMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="bottomMargin">
+                              <number>0</number>
+                            </property>
+                            <item>
+                              <widget class="QTableView" name="tblPaquetes">
+                                <property name="editTriggers">
+                                  <set>QAbstractItemView::NoEditTriggers</set>
+                                </property>
+                                <property name="alternatingRowColors">
+                                  <bool>false</bool>
+                                </property>
+                                <property name="selectionMode">
+                                  <enum>QAbstractItemView::SingleSelection</enum>
+                                </property>
+                                <property name="selectionBehavior">
+                                  <enum>QAbstractItemView::SelectRows</enum>
+                                </property>
+                                <property name="showGrid">
+                                  <bool>false</bool>
+                                </property>
+                                <property name="wordWrap">
+                                  <bool>false</bool>
+                                </property>
+                                <property name="fondoTCP" stdset="0">
+                                  <string notr="true">#E6E9FF</string>
+                                </property>
+                                <property name="fondoUDP" stdset="0">
+                                  <string notr="true">#DDF5FB</string>
+                                </property>
+                                <property name="fondoICMP" stdset="0">
+                                  <string notr="true">#EFE4FF</string>
+                                </property>
+                                <property name="fondoDNS" stdset="0">
+                                  <string notr="true">#DDF7EA</string>
+                                </property>
+                                <property name="fondoHTTP" stdset="0">
+                                  <string notr="true">#FFF1C7</string>
+                                </property>
+                                <property name="fondoHTTPS" stdset="0">
+                                  <string notr="true">#FFE1EE</string>
+                                </property>
+                                <property name="fondoARP" stdset="0">
+                                  <string notr="true">#FFE7D6</string>
+                                </property>
+                                <property name="fondoIPv6" stdset="0">
+                                  <string notr="true">#F1EEF0</string>
+                                </property>
+                                <property name="colorProtocolo" stdset="0">
+                                  <string notr="true">#89235B</string>
+                                </property>
+                                <attribute name="horizontalHeaderStretchLastSection">
+                                  <bool>true</bool>
+                                </attribute>
+                                <attribute name="verticalHeaderVisible">
+                                  <bool>false</bool>
+                                </attribute>
+                                <attribute name="verticalHeaderDefaultSectionSize">
+                                  <number>23</number>
+                                </attribute>
+                              </widget>
+                            </item>
+                          </layout>
+                        </widget>
+                      </item>
+                    </layout>
+                  </widget>
+                </item>
+              </layout>
+            </widget>
+            <widget class="QWidget" name="paginaDetalles">
+              <layout class="QVBoxLayout" name="layoutPaginaDetalles">
+                <property name="leftMargin">
+                  <number>0</number>
+                </property>
+                <property name="topMargin">
+                  <number>0</number>
+                </property>
+                <property name="rightMargin">
+                  <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                  <number>0</number>
+                </property>
+                <item>
+                  <widget class="QFrame" name="panelDetalles">
+                    <property name="clase" stdset="0">
+                      <string notr="true">ventana</string>
+                    </property>
+                    <property name="activa" stdset="0">
+                      <string notr="true">true</string>
+                    </property>
+                    <property name="nombreCorto" stdset="0">
+                      <string>Capas</string>
+                    </property>
+                    <layout class="QVBoxLayout" name="layoutPanelDetalles">
+                      <property name="spacing">
+                        <number>0</number>
+                      </property>
+                      <property name="leftMargin">
+                        <number>0</number>
+                      </property>
+                      <property name="topMargin">
+                        <number>0</number>
+                      </property>
+                      <property name="rightMargin">
+                        <number>0</number>
+                      </property>
+                      <property name="bottomMargin">
+                        <number>0</number>
+                      </property>
+                      <item>
+                        <widget class="QWidget" name="barraDetalles">
+                          <property name="clase" stdset="0">
+                            <string notr="true">barraTitulo</string>
+                          </property>
+                          <property name="activa" stdset="0">
+                            <string notr="true">true</string>
+                          </property>
+                          <property name="cursor">
+                            <cursorShape>SizeAllCursor</cursorShape>
+                          </property>
+                          <layout class="QHBoxLayout" name="layoutBarraDetalles">
+                            <property name="spacing">
+                              <number>6</number>
+                            </property>
+                            <property name="leftMargin">
+                              <number>8</number>
+                            </property>
+                            <property name="topMargin">
+                              <number>3</number>
+                            </property>
+                            <property name="rightMargin">
+                              <number>6</number>
+                            </property>
+                            <property name="bottomMargin">
+                              <number>3</number>
+                            </property>
+                            <item>
+                              <widget class="QLabel" name="lblIconoDetalles">
+                                <property name="pixmap">
+                                  <pixmap resource="../assets/recursos.qrc">:/iconos/panel_detalles.png</pixmap>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QLabel" name="lblTituloDetalles">
+                                <property name="text">
+                                  <string>3. Detalle por capas</string>
+                                </property>
+                                <property name="sizePolicy">
+                                  <sizepolicy hsizetype="Ignored" vsizetype="Preferred">
+                                    <horstretch>1</horstretch>
+                                    <verstretch>0</verstretch>
+                                  </sizepolicy>
+                                </property>
+                                <property name="clase" stdset="0">
+                                  <string notr="true">tituloVentana</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <spacer name="espaciadorBarraDetalles">
+                                <property name="orientation">
+                                  <enum>Qt::Horizontal</enum>
+                                </property>
+                                <property name="sizeHint" stdset="0">
+                                  <size>
+                                    <width>20</width>
+                                    <height>10</height>
+                                  </size>
+                                </property>
+                              </spacer>
+                            </item>
+                            <item>
+                              <widget class="QToolButton" name="btnMinimizarDetalles">
+                                <property name="icon">
+                                  <iconset resource="../assets/recursos.qrc"><normaloff>:/iconos/boton_minimizar.png</normaloff>:/iconos/boton_minimizar.png</iconset>
+                                </property>
+                                <property name="iconSize">
+                                  <size>
+                                    <width>18</width>
+                                    <height>18</height>
+                                  </size>
+                                </property>
+                                <property name="toolTip">
+                                  <string>Minimizar a la barra de tareas</string>
+                                </property>
+                                <property name="autoRaise">
+                                  <bool>true</bool>
+                                </property>
+                                <property name="cursor">
+                                  <cursorShape>PointingHandCursor</cursorShape>
+                                </property>
+                                <property name="clase" stdset="0">
+                                  <string notr="true">botonTitulo</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QToolButton" name="btnMaximizarDetalles">
+                                <property name="iconoAlterno" stdset="0">
+                                  <string notr="true">:/iconos/boton_restaurar.png</string>
+                                </property>
+                                <property name="icon">
+                                  <iconset resource="../assets/recursos.qrc"><normaloff>:/iconos/boton_maximizar.png</normaloff>:/iconos/boton_maximizar.png</iconset>
+                                </property>
+                                <property name="iconSize">
+                                  <size>
+                                    <width>18</width>
+                                    <height>18</height>
+                                  </size>
+                                </property>
+                                <property name="toolTip">
+                                  <string>Maximizar / restaurar</string>
+                                </property>
+                                <property name="autoRaise">
+                                  <bool>true</bool>
+                                </property>
+                                <property name="cursor">
+                                  <cursorShape>PointingHandCursor</cursorShape>
+                                </property>
+                                <property name="clase" stdset="0">
+                                  <string notr="true">botonTitulo</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QToolButton" name="btnCerrarDetalles">
+                                <property name="icon">
+                                  <iconset resource="../assets/recursos.qrc"><normaloff>:/iconos/boton_cerrar.png</normaloff>:/iconos/boton_cerrar.png</iconset>
+                                </property>
+                                <property name="iconSize">
+                                  <size>
+                                    <width>18</width>
+                                    <height>18</height>
+                                  </size>
+                                </property>
+                                <property name="toolTip">
+                                  <string>Cerrar (se reabre desde Ver o Paneles)</string>
+                                </property>
+                                <property name="autoRaise">
+                                  <bool>true</bool>
+                                </property>
+                                <property name="cursor">
+                                  <cursorShape>PointingHandCursor</cursorShape>
+                                </property>
+                                <property name="clase" stdset="0">
+                                  <string notr="true">botonTitulo</string>
+                                </property>
+                              </widget>
+                            </item>
+                          </layout>
+                        </widget>
+                      </item>
+                      <item>
+                        <widget class="QWidget" name="contenidoDetalles">
+                          <property name="clase" stdset="0">
+                            <string notr="true">contenido</string>
+                          </property>
+                          <layout class="QVBoxLayout" name="layoutContenidoDetalles">
+                            <property name="spacing">
+                              <number>8</number>
+                            </property>
+                            <property name="leftMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="topMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="rightMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="bottomMargin">
+                              <number>0</number>
+                            </property>
+                            <item>
+                              <widget class="QTreeWidget" name="arbolDetalles">
+                                <property name="alternatingRowColors">
+                                  <bool>false</bool>
+                                </property>
+                                <property name="uniformRowHeights">
+                                  <bool>true</bool>
+                                </property>
+                                <property name="columnCount">
+                                  <number>2</number>
+                                </property>
+                                <property name="colorSeccion" stdset="0">
+                                  <string notr="true">#89235B</string>
+                                </property>
+                                <property name="fondoSeccion" stdset="0">
+                                  <string notr="true">#FFEAF4</string>
+                                </property>
+                                <property name="colorCampo" stdset="0">
+                                  <string notr="true">#7A4A66</string>
+                                </property>
+                                <property name="fuenteSeccion" stdset="0">
+                                  <string notr="true">Silkscreen</string>
+                                </property>
+                                <column>
+                                  <property name="text">
+                                    <string>Campo</string>
+                                  </property>
+                                </column>
+                                <column>
+                                  <property name="text">
+                                    <string>Valor</string>
+                                  </property>
+                                </column>
+                              </widget>
+                            </item>
+                          </layout>
+                        </widget>
+                      </item>
+                    </layout>
+                  </widget>
+                </item>
+              </layout>
+            </widget>
+            <widget class="QWidget" name="paginaPayload">
+              <layout class="QVBoxLayout" name="layoutPaginaPayload">
+                <property name="leftMargin">
+                  <number>0</number>
+                </property>
+                <property name="topMargin">
+                  <number>0</number>
+                </property>
+                <property name="rightMargin">
+                  <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                  <number>0</number>
+                </property>
+                <item>
+                  <widget class="QFrame" name="panelPayload">
+                    <property name="clase" stdset="0">
+                      <string notr="true">ventana</string>
+                    </property>
+                    <property name="activa" stdset="0">
+                      <string notr="true">true</string>
+                    </property>
+                    <property name="nombreCorto" stdset="0">
+                      <string>Carga útil</string>
+                    </property>
+                    <layout class="QVBoxLayout" name="layoutPanelPayload">
+                      <property name="spacing">
+                        <number>0</number>
+                      </property>
+                      <property name="leftMargin">
+                        <number>0</number>
+                      </property>
+                      <property name="topMargin">
+                        <number>0</number>
+                      </property>
+                      <property name="rightMargin">
+                        <number>0</number>
+                      </property>
+                      <property name="bottomMargin">
+                        <number>0</number>
+                      </property>
+                      <item>
+                        <widget class="QWidget" name="barraPayload">
+                          <property name="clase" stdset="0">
+                            <string notr="true">barraTitulo</string>
+                          </property>
+                          <property name="activa" stdset="0">
+                            <string notr="true">true</string>
+                          </property>
+                          <property name="cursor">
+                            <cursorShape>SizeAllCursor</cursorShape>
+                          </property>
+                          <layout class="QHBoxLayout" name="layoutBarraPayload">
+                            <property name="spacing">
+                              <number>6</number>
+                            </property>
+                            <property name="leftMargin">
+                              <number>8</number>
+                            </property>
+                            <property name="topMargin">
+                              <number>3</number>
+                            </property>
+                            <property name="rightMargin">
+                              <number>6</number>
+                            </property>
+                            <property name="bottomMargin">
+                              <number>3</number>
+                            </property>
+                            <item>
+                              <widget class="QLabel" name="lblIconoPayload">
+                                <property name="pixmap">
+                                  <pixmap resource="../assets/recursos.qrc">:/iconos/panel_payload.png</pixmap>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QLabel" name="lblTituloPayload">
+                                <property name="text">
+                                  <string>4. Carga útil · hex y ASCII</string>
+                                </property>
+                                <property name="sizePolicy">
+                                  <sizepolicy hsizetype="Ignored" vsizetype="Preferred">
+                                    <horstretch>1</horstretch>
+                                    <verstretch>0</verstretch>
+                                  </sizepolicy>
+                                </property>
+                                <property name="clase" stdset="0">
+                                  <string notr="true">tituloVentana</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <spacer name="espaciadorBarraPayload">
+                                <property name="orientation">
+                                  <enum>Qt::Horizontal</enum>
+                                </property>
+                                <property name="sizeHint" stdset="0">
+                                  <size>
+                                    <width>20</width>
+                                    <height>10</height>
+                                  </size>
+                                </property>
+                              </spacer>
+                            </item>
+                            <item>
+                              <widget class="QToolButton" name="btnMinimizarPayload">
+                                <property name="icon">
+                                  <iconset resource="../assets/recursos.qrc"><normaloff>:/iconos/boton_minimizar.png</normaloff>:/iconos/boton_minimizar.png</iconset>
+                                </property>
+                                <property name="iconSize">
+                                  <size>
+                                    <width>18</width>
+                                    <height>18</height>
+                                  </size>
+                                </property>
+                                <property name="toolTip">
+                                  <string>Minimizar a la barra de tareas</string>
+                                </property>
+                                <property name="autoRaise">
+                                  <bool>true</bool>
+                                </property>
+                                <property name="cursor">
+                                  <cursorShape>PointingHandCursor</cursorShape>
+                                </property>
+                                <property name="clase" stdset="0">
+                                  <string notr="true">botonTitulo</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QToolButton" name="btnMaximizarPayload">
+                                <property name="iconoAlterno" stdset="0">
+                                  <string notr="true">:/iconos/boton_restaurar.png</string>
+                                </property>
+                                <property name="icon">
+                                  <iconset resource="../assets/recursos.qrc"><normaloff>:/iconos/boton_maximizar.png</normaloff>:/iconos/boton_maximizar.png</iconset>
+                                </property>
+                                <property name="iconSize">
+                                  <size>
+                                    <width>18</width>
+                                    <height>18</height>
+                                  </size>
+                                </property>
+                                <property name="toolTip">
+                                  <string>Maximizar / restaurar</string>
+                                </property>
+                                <property name="autoRaise">
+                                  <bool>true</bool>
+                                </property>
+                                <property name="cursor">
+                                  <cursorShape>PointingHandCursor</cursorShape>
+                                </property>
+                                <property name="clase" stdset="0">
+                                  <string notr="true">botonTitulo</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QToolButton" name="btnCerrarPayload">
+                                <property name="icon">
+                                  <iconset resource="../assets/recursos.qrc"><normaloff>:/iconos/boton_cerrar.png</normaloff>:/iconos/boton_cerrar.png</iconset>
+                                </property>
+                                <property name="iconSize">
+                                  <size>
+                                    <width>18</width>
+                                    <height>18</height>
+                                  </size>
+                                </property>
+                                <property name="toolTip">
+                                  <string>Cerrar (se reabre desde Ver o Paneles)</string>
+                                </property>
+                                <property name="autoRaise">
+                                  <bool>true</bool>
+                                </property>
+                                <property name="cursor">
+                                  <cursorShape>PointingHandCursor</cursorShape>
+                                </property>
+                                <property name="clase" stdset="0">
+                                  <string notr="true">botonTitulo</string>
+                                </property>
+                              </widget>
+                            </item>
+                          </layout>
+                        </widget>
+                      </item>
+                      <item>
+                        <widget class="QWidget" name="contenidoPayload">
+                          <property name="clase" stdset="0">
+                            <string notr="true">contenido</string>
+                          </property>
+                          <layout class="QVBoxLayout" name="layoutContenidoPayload">
+                            <property name="spacing">
+                              <number>8</number>
+                            </property>
+                            <property name="leftMargin">
+                              <number>8</number>
+                            </property>
+                            <property name="topMargin">
+                              <number>8</number>
+                            </property>
+                            <property name="rightMargin">
+                              <number>8</number>
+                            </property>
+                            <property name="bottomMargin">
+                              <number>8</number>
+                            </property>
+                            <item>
+                              <widget class="QCheckBox" name="chkTramaCompleta">
+                                <property name="text">
+                                  <string>Mostrar la trama completa (encabezados + carga útil)</string>
+                                </property>
+                                <property name="toolTip">
+                                  <string>Desmarcado: solo la carga útil de la capa de aplicación. Marcado: la trama completa</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QPlainTextEdit" name="txtPayload">
+                                <property name="lineWrapMode">
+                                  <enum>QPlainTextEdit::NoWrap</enum>
+                                </property>
+                                <property name="readOnly">
+                                  <bool>true</bool>
+                                </property>
+                                <property name="placeholderText">
+                                  <string>Selecciona un paquete de la tabla para ver su carga útil.</string>
+                                </property>
+                              </widget>
+                            </item>
+                          </layout>
+                        </widget>
+                      </item>
+                    </layout>
+                  </widget>
+                </item>
+              </layout>
+            </widget>
+            <widget class="QWidget" name="paginaEstadisticas">
+              <layout class="QVBoxLayout" name="layoutPaginaEstadisticas">
+                <property name="leftMargin">
+                  <number>0</number>
+                </property>
+                <property name="topMargin">
+                  <number>0</number>
+                </property>
+                <property name="rightMargin">
+                  <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                  <number>0</number>
+                </property>
+                <item>
+                  <widget class="QFrame" name="panelEstadisticas">
+                    <property name="clase" stdset="0">
+                      <string notr="true">ventana</string>
+                    </property>
+                    <property name="activa" stdset="0">
+                      <string notr="true">true</string>
+                    </property>
+                    <property name="nombreCorto" stdset="0">
+                      <string>Estadísticas</string>
+                    </property>
+                    <layout class="QVBoxLayout" name="layoutPanelEstadisticas">
+                      <property name="spacing">
+                        <number>0</number>
+                      </property>
+                      <property name="leftMargin">
+                        <number>0</number>
+                      </property>
+                      <property name="topMargin">
+                        <number>0</number>
+                      </property>
+                      <property name="rightMargin">
+                        <number>0</number>
+                      </property>
+                      <property name="bottomMargin">
+                        <number>0</number>
+                      </property>
+                      <item>
+                        <widget class="QWidget" name="barraEstadisticas">
+                          <property name="clase" stdset="0">
+                            <string notr="true">barraTitulo</string>
+                          </property>
+                          <property name="activa" stdset="0">
+                            <string notr="true">true</string>
+                          </property>
+                          <property name="cursor">
+                            <cursorShape>SizeAllCursor</cursorShape>
+                          </property>
+                          <layout class="QHBoxLayout" name="layoutBarraEstadisticas">
+                            <property name="spacing">
+                              <number>6</number>
+                            </property>
+                            <property name="leftMargin">
+                              <number>8</number>
+                            </property>
+                            <property name="topMargin">
+                              <number>3</number>
+                            </property>
+                            <property name="rightMargin">
+                              <number>6</number>
+                            </property>
+                            <property name="bottomMargin">
+                              <number>3</number>
+                            </property>
+                            <item>
+                              <widget class="QLabel" name="lblIconoEstadisticas">
+                                <property name="pixmap">
+                                  <pixmap resource="../assets/recursos.qrc">:/iconos/panel_estadisticas.png</pixmap>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QLabel" name="lblTituloEstadisticas">
+                                <property name="text">
+                                  <string>5. Estadísticas</string>
+                                </property>
+                                <property name="sizePolicy">
+                                  <sizepolicy hsizetype="Ignored" vsizetype="Preferred">
+                                    <horstretch>1</horstretch>
+                                    <verstretch>0</verstretch>
+                                  </sizepolicy>
+                                </property>
+                                <property name="clase" stdset="0">
+                                  <string notr="true">tituloVentana</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <spacer name="espaciadorBarraEstadisticas">
+                                <property name="orientation">
+                                  <enum>Qt::Horizontal</enum>
+                                </property>
+                                <property name="sizeHint" stdset="0">
+                                  <size>
+                                    <width>20</width>
+                                    <height>10</height>
+                                  </size>
+                                </property>
+                              </spacer>
+                            </item>
+                            <item>
+                              <widget class="QToolButton" name="btnMinimizarEstadisticas">
+                                <property name="icon">
+                                  <iconset resource="../assets/recursos.qrc"><normaloff>:/iconos/boton_minimizar.png</normaloff>:/iconos/boton_minimizar.png</iconset>
+                                </property>
+                                <property name="iconSize">
+                                  <size>
+                                    <width>18</width>
+                                    <height>18</height>
+                                  </size>
+                                </property>
+                                <property name="toolTip">
+                                  <string>Minimizar a la barra de tareas</string>
+                                </property>
+                                <property name="autoRaise">
+                                  <bool>true</bool>
+                                </property>
+                                <property name="cursor">
+                                  <cursorShape>PointingHandCursor</cursorShape>
+                                </property>
+                                <property name="clase" stdset="0">
+                                  <string notr="true">botonTitulo</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QToolButton" name="btnMaximizarEstadisticas">
+                                <property name="iconoAlterno" stdset="0">
+                                  <string notr="true">:/iconos/boton_restaurar.png</string>
+                                </property>
+                                <property name="icon">
+                                  <iconset resource="../assets/recursos.qrc"><normaloff>:/iconos/boton_maximizar.png</normaloff>:/iconos/boton_maximizar.png</iconset>
+                                </property>
+                                <property name="iconSize">
+                                  <size>
+                                    <width>18</width>
+                                    <height>18</height>
+                                  </size>
+                                </property>
+                                <property name="toolTip">
+                                  <string>Maximizar / restaurar</string>
+                                </property>
+                                <property name="autoRaise">
+                                  <bool>true</bool>
+                                </property>
+                                <property name="cursor">
+                                  <cursorShape>PointingHandCursor</cursorShape>
+                                </property>
+                                <property name="clase" stdset="0">
+                                  <string notr="true">botonTitulo</string>
+                                </property>
+                              </widget>
+                            </item>
+                            <item>
+                              <widget class="QToolButton" name="btnCerrarEstadisticas">
+                                <property name="icon">
+                                  <iconset resource="../assets/recursos.qrc"><normaloff>:/iconos/boton_cerrar.png</normaloff>:/iconos/boton_cerrar.png</iconset>
+                                </property>
+                                <property name="iconSize">
+                                  <size>
+                                    <width>18</width>
+                                    <height>18</height>
+                                  </size>
+                                </property>
+                                <property name="toolTip">
+                                  <string>Cerrar (se reabre desde Ver o Paneles)</string>
+                                </property>
+                                <property name="autoRaise">
+                                  <bool>true</bool>
+                                </property>
+                                <property name="cursor">
+                                  <cursorShape>PointingHandCursor</cursorShape>
+                                </property>
+                                <property name="clase" stdset="0">
+                                  <string notr="true">botonTitulo</string>
+                                </property>
+                              </widget>
+                            </item>
+                          </layout>
+                        </widget>
+                      </item>
+                      <item>
+                        <widget class="QWidget" name="contenidoEstadisticas">
+                          <property name="clase" stdset="0">
+                            <string notr="true">contenido</string>
+                          </property>
+                          <layout class="QVBoxLayout" name="layoutContenidoEstadisticas">
+                            <property name="spacing">
+                              <number>8</number>
+                            </property>
+                            <property name="leftMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="topMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="rightMargin">
+                              <number>0</number>
+                            </property>
+                            <property name="bottomMargin">
+                              <number>0</number>
+                            </property>
+                            <item>
+                              <widget class="QScrollArea" name="desplazamientoEstadisticas">
+                                <property name="widgetResizable">
+                                  <bool>true</bool>
+                                </property>
+                                <property name="frameShape">
+                                  <enum>QFrame::NoFrame</enum>
+                                </property>
+                                <property name="horizontalScrollBarPolicy">
+                                  <enum>Qt::ScrollBarAlwaysOff</enum>
+                                </property>
+                                <widget class="QWidget" name="contenidoDesplazableEstadisticas">
+                                  <property name="geometry">
+                                    <rect>
+                                      <x>0</x>
+                                      <y>0</y>
+                                      <width>300</width>
+                                      <height>420</height>
+                                    </rect>
+                                  </property>
+                                  <layout class="QVBoxLayout" name="layoutContenidoDesplazable">
+                                    <property name="spacing">
+                                      <number>8</number>
+                                    </property>
+                                    <property name="leftMargin">
+                                      <number>10</number>
+                                    </property>
+                                    <property name="topMargin">
+                                      <number>10</number>
+                                    </property>
+                                    <property name="rightMargin">
+                                      <number>10</number>
+                                    </property>
+                                    <property name="bottomMargin">
+                                      <number>10</number>
+                                    </property>
+                                    <item>
+                                      <layout class="QGridLayout" name="layoutCajasEstadisticas">
+                                        <property name="horizontalSpacing">
+                                          <number>6</number>
+                                        </property>
+                                        <property name="verticalSpacing">
+                                          <number>6</number>
+                                        </property>
+                                        <item row="0" column="0">
+                                          <widget class="QFrame" name="cajaTotal">
+                                            <property name="clase" stdset="0">
+                                              <string notr="true">cajaEstadistica</string>
+                                            </property>
+                                            <layout class="QVBoxLayout" name="layoutCajaTotal">
+                                              <property name="spacing">
+                                                <number>0</number>
+                                              </property>
+                                              <property name="leftMargin">
+                                                <number>6</number>
+                                              </property>
+                                              <property name="topMargin">
+                                                <number>6</number>
+                                              </property>
+                                              <property name="rightMargin">
+                                                <number>6</number>
+                                              </property>
+                                              <property name="bottomMargin">
+                                                <number>6</number>
+                                              </property>
+                                              <item>
+                                                <widget class="QLabel" name="lblValorTotal">
+                                                  <property name="text">
+                                                    <string>0</string>
+                                                  </property>
+                                                  <property name="alignment">
+                                                    <set>Qt::AlignCenter</set>
+                                                  </property>
+                                                  <property name="clase" stdset="0">
+                                                    <string notr="true">valorEstadistica</string>
+                                                  </property>
+                                                </widget>
+                                              </item>
+                                              <item>
+                                                <widget class="QLabel" name="lblNombreTotal">
+                                                  <property name="text">
+                                                    <string>paquetes</string>
+                                                  </property>
+                                                  <property name="alignment">
+                                                    <set>Qt::AlignCenter</set>
+                                                  </property>
+                                                  <property name="clase" stdset="0">
+                                                    <string notr="true">nombreEstadistica</string>
+                                                  </property>
+                                                </widget>
+                                              </item>
+                                            </layout>
+                                          </widget>
+                                        </item>
+                                        <item row="0" column="1">
+                                          <widget class="QFrame" name="cajaBytes">
+                                            <property name="clase" stdset="0">
+                                              <string notr="true">cajaEstadistica</string>
+                                            </property>
+                                            <layout class="QVBoxLayout" name="layoutCajaBytes">
+                                              <property name="spacing">
+                                                <number>0</number>
+                                              </property>
+                                              <property name="leftMargin">
+                                                <number>6</number>
+                                              </property>
+                                              <property name="topMargin">
+                                                <number>6</number>
+                                              </property>
+                                              <property name="rightMargin">
+                                                <number>6</number>
+                                              </property>
+                                              <property name="bottomMargin">
+                                                <number>6</number>
+                                              </property>
+                                              <item>
+                                                <widget class="QLabel" name="lblValorBytes">
+                                                  <property name="text">
+                                                    <string>0 B</string>
+                                                  </property>
+                                                  <property name="alignment">
+                                                    <set>Qt::AlignCenter</set>
+                                                  </property>
+                                                  <property name="clase" stdset="0">
+                                                    <string notr="true">valorEstadistica</string>
+                                                  </property>
+                                                </widget>
+                                              </item>
+                                              <item>
+                                                <widget class="QLabel" name="lblNombreBytes">
+                                                  <property name="text">
+                                                    <string>datos</string>
+                                                  </property>
+                                                  <property name="alignment">
+                                                    <set>Qt::AlignCenter</set>
+                                                  </property>
+                                                  <property name="clase" stdset="0">
+                                                    <string notr="true">nombreEstadistica</string>
+                                                  </property>
+                                                </widget>
+                                              </item>
+                                            </layout>
+                                          </widget>
+                                        </item>
+                                        <item row="1" column="0">
+                                          <widget class="QFrame" name="cajaRitmo">
+                                            <property name="clase" stdset="0">
+                                              <string notr="true">cajaEstadistica</string>
+                                            </property>
+                                            <layout class="QVBoxLayout" name="layoutCajaRitmo">
+                                              <property name="spacing">
+                                                <number>0</number>
+                                              </property>
+                                              <property name="leftMargin">
+                                                <number>6</number>
+                                              </property>
+                                              <property name="topMargin">
+                                                <number>6</number>
+                                              </property>
+                                              <property name="rightMargin">
+                                                <number>6</number>
+                                              </property>
+                                              <property name="bottomMargin">
+                                                <number>6</number>
+                                              </property>
+                                              <item>
+                                                <widget class="QLabel" name="lblValorRitmo">
+                                                  <property name="text">
+                                                    <string>0</string>
+                                                  </property>
+                                                  <property name="alignment">
+                                                    <set>Qt::AlignCenter</set>
+                                                  </property>
+                                                  <property name="clase" stdset="0">
+                                                    <string notr="true">valorEstadistica</string>
+                                                  </property>
+                                                </widget>
+                                              </item>
+                                              <item>
+                                                <widget class="QLabel" name="lblNombreRitmo">
+                                                  <property name="text">
+                                                    <string>paquetes/s</string>
+                                                  </property>
+                                                  <property name="alignment">
+                                                    <set>Qt::AlignCenter</set>
+                                                  </property>
+                                                  <property name="clase" stdset="0">
+                                                    <string notr="true">nombreEstadistica</string>
+                                                  </property>
+                                                </widget>
+                                              </item>
+                                            </layout>
+                                          </widget>
+                                        </item>
+                                        <item row="1" column="1">
+                                          <widget class="QFrame" name="cajaDuracion">
+                                            <property name="clase" stdset="0">
+                                              <string notr="true">cajaEstadistica</string>
+                                            </property>
+                                            <layout class="QVBoxLayout" name="layoutCajaDuracion">
+                                              <property name="spacing">
+                                                <number>0</number>
+                                              </property>
+                                              <property name="leftMargin">
+                                                <number>6</number>
+                                              </property>
+                                              <property name="topMargin">
+                                                <number>6</number>
+                                              </property>
+                                              <property name="rightMargin">
+                                                <number>6</number>
+                                              </property>
+                                              <property name="bottomMargin">
+                                                <number>6</number>
+                                              </property>
+                                              <item>
+                                                <widget class="QLabel" name="lblValorDuracion">
+                                                  <property name="text">
+                                                    <string>00:00</string>
+                                                  </property>
+                                                  <property name="alignment">
+                                                    <set>Qt::AlignCenter</set>
+                                                  </property>
+                                                  <property name="clase" stdset="0">
+                                                    <string notr="true">valorEstadistica</string>
+                                                  </property>
+                                                </widget>
+                                              </item>
+                                              <item>
+                                                <widget class="QLabel" name="lblNombreDuracion">
+                                                  <property name="text">
+                                                    <string>duración</string>
+                                                  </property>
+                                                  <property name="alignment">
+                                                    <set>Qt::AlignCenter</set>
+                                                  </property>
+                                                  <property name="clase" stdset="0">
+                                                    <string notr="true">nombreEstadistica</string>
+                                                  </property>
+                                                </widget>
+                                              </item>
+                                            </layout>
+                                          </widget>
+                                        </item>
+                                      </layout>
+                                    </item>
+                                    <item>
+                                      <widget class="QLabel" name="lblSubtituloProtocolos">
+                                        <property name="text">
+                                          <string>Protocolos</string>
+                                        </property>
+                                        <property name="clase" stdset="0">
+                                          <string notr="true">subtitulo</string>
+                                        </property>
+                                      </widget>
+                                    </item>
+                                    <item>
+                                      <widget class="QWidget" name="contenedorProtocolos">
+                                        <property name="minimumSize">
+                                          <size>
+                                            <width>0</width>
+                                            <height>30</height>
+                                          </size>
+                                        </property>
+                                        <property name="colorTCP" stdset="0">
+                                          <string notr="true">#8E7FE0</string>
+                                        </property>
+                                        <property name="colorUDP" stdset="0">
+                                          <string notr="true">#3CB4D6</string>
+                                        </property>
+                                        <property name="colorICMP" stdset="0">
+                                          <string notr="true">#B48CF0</string>
+                                        </property>
+                                        <property name="colorDNS" stdset="0">
+                                          <string notr="true">#2EAA6E</string>
+                                        </property>
+                                        <property name="colorHTTP" stdset="0">
+                                          <string notr="true">#E0A800</string>
+                                        </property>
+                                        <property name="colorHTTPS" stdset="0">
+                                          <string notr="true">#F10291</string>
+                                        </property>
+                                        <property name="colorARP" stdset="0">
+                                          <string notr="true">#F08A4B</string>
+                                        </property>
+                                        <property name="colorIPv6" stdset="0">
+                                          <string notr="true">#9C8792</string>
+                                        </property>
+                                        <property name="colorOtro" stdset="0">
+                                          <string notr="true">#C9B4C0</string>
+                                        </property>
+                                        <layout class="QVBoxLayout" name="layoutContenedorProtocolos">
+                                          <property name="spacing">
+                                            <number>0</number>
+                                          </property>
+                                          <property name="leftMargin">
+                                            <number>0</number>
+                                          </property>
+                                          <property name="topMargin">
+                                            <number>0</number>
+                                          </property>
+                                          <property name="rightMargin">
+                                            <number>0</number>
+                                          </property>
+                                          <property name="bottomMargin">
+                                            <number>0</number>
+                                          </property>
+                                        </layout>
+                                      </widget>
+                                    </item>
+                                    <item>
+                                      <widget class="QLabel" name="lblSubtituloActividad">
+                                        <property name="text">
+                                          <string>Actividad (paquetes por segundo)</string>
+                                        </property>
+                                        <property name="clase" stdset="0">
+                                          <string notr="true">subtitulo</string>
+                                        </property>
+                                      </widget>
+                                    </item>
+                                    <item>
+                                      <widget class="QWidget" name="contenedorActividad">
+                                        <property name="minimumSize">
+                                          <size>
+                                            <width>0</width>
+                                            <height>60</height>
+                                          </size>
+                                        </property>
+                                        <layout class="QVBoxLayout" name="layoutContenedorActividad">
+                                          <property name="spacing">
+                                            <number>0</number>
+                                          </property>
+                                          <property name="leftMargin">
+                                            <number>0</number>
+                                          </property>
+                                          <property name="topMargin">
+                                            <number>0</number>
+                                          </property>
+                                          <property name="rightMargin">
+                                            <number>0</number>
+                                          </property>
+                                          <property name="bottomMargin">
+                                            <number>0</number>
+                                          </property>
+                                        </layout>
+                                      </widget>
+                                    </item>
+                                    <item>
+                                      <spacer name="espaciadorEstadisticas">
+                                        <property name="orientation">
+                                          <enum>Qt::Vertical</enum>
+                                        </property>
+                                        <property name="sizeHint" stdset="0">
+                                          <size>
+                                            <width>10</width>
+                                            <height>20</height>
+                                          </size>
+                                        </property>
+                                      </spacer>
+                                    </item>
+                                  </layout>
+                                </widget>
+                              </widget>
+                            </item>
+                          </layout>
+                        </widget>
+                      </item>
+                    </layout>
+                  </widget>
+                </item>
+              </layout>
+            </widget>
+          </widget>
+        </item>
+      </layout>
+    </widget>
+    <widget class="QMenuBar" name="barraMenu">
+      <property name="geometry">
+        <rect>
+          <x>0</x>
+          <y>0</y>
+          <width>1400</width>
+          <height>30</height>
+        </rect>
+      </property>
+      <widget class="QMenu" name="menuArchivo">
+        <property name="title">
+          <string>&amp;Archivo</string>
+        </property>
+        <addaction name="actionElegirRed"/>
+        <addaction name="actionGuardarPcap"/>
+        <addaction name="separator"/>
+        <addaction name="actionSalir"/>
+      </widget>
+      <widget class="QMenu" name="menuCaptura">
+        <property name="title">
+          <string>&amp;Captura</string>
+        </property>
+        <addaction name="actionIniciar"/>
+        <addaction name="actionDetener"/>
+        <addaction name="actionLimpiar"/>
+      </widget>
+      <widget class="QMenu" name="menuVer">
+        <property name="title">
+          <string>&amp;Ver</string>
+        </property>
+        <addaction name="actionOrdenarVentanas"/>
+        <addaction name="separator"/>
+      </widget>
+      <widget class="QMenu" name="menuAyuda">
+        <property name="title">
+          <string>Ay&amp;uda</string>
+        </property>
+        <addaction name="actionGuiaRapida"/>
+        <addaction name="actionDiagnostico"/>
+        <addaction name="separator"/>
+        <addaction name="actionAcercaDe"/>
+      </widget>
+      <addaction name="menuArchivo"/>
+      <addaction name="menuCaptura"/>
+      <addaction name="menuVer"/>
+      <addaction name="menuAyuda"/>
+    </widget>
+    <action name="actionElegirRed">
+      <property name="text">
+        <string>Elegir red…</string>
+      </property>
+      <property name="icon">
+        <iconset resource="../assets/recursos.qrc"><normaloff>:/iconos/red_inalambrica.png</normaloff>:/iconos/red_inalambrica.png</iconset>
+      </property>
+      <property name="shortcut">
+        <string notr="true">Ctrl+N</string>
+      </property>
+      <property name="toolTip">
+        <string>Elegir la red a analizar</string>
+      </property>
+    </action>
+    <action name="actionGuardarPcap">
+      <property name="text">
+        <string>Guardar PCAP…</string>
+      </property>
+      <property name="icon">
+        <iconset resource="../assets/recursos.qrc"><normaloff>:/iconos/guardar.png</normaloff>:/iconos/guardar.png</iconset>
+      </property>
+      <property name="shortcut">
+        <string notr="true">Ctrl+S</string>
+      </property>
+    </action>
+    <action name="actionSalir">
+      <property name="text">
+        <string>Salir</string>
+      </property>
+      <property name="shortcut">
+        <string notr="true">Ctrl+Q</string>
+      </property>
+    </action>
+    <action name="actionIniciar">
+      <property name="text">
+        <string>Iniciar captura</string>
+      </property>
+      <property name="icon">
+        <iconset resource="../assets/recursos.qrc"><normaloff>:/iconos/iniciar.png</normaloff>:/iconos/iniciar.png</iconset>
+      </property>
+      <property name="shortcut">
+        <string notr="true">F5</string>
+      </property>
+    </action>
+    <action name="actionDetener">
+      <property name="text">
+        <string>Detener captura</string>
+      </property>
+      <property name="icon">
+        <iconset resource="../assets/recursos.qrc"><normaloff>:/iconos/detener.png</normaloff>:/iconos/detener.png</iconset>
+      </property>
+      <property name="shortcut">
+        <string notr="true">F6</string>
+      </property>
+    </action>
+    <action name="actionLimpiar">
+      <property name="text">
+        <string>Limpiar</string>
+      </property>
+      <property name="icon">
+        <iconset resource="../assets/recursos.qrc"><normaloff>:/iconos/limpiar.png</normaloff>:/iconos/limpiar.png</iconset>
+      </property>
+      <property name="shortcut">
+        <string notr="true">Ctrl+L</string>
+      </property>
+    </action>
+    <action name="actionOrdenarVentanas">
+      <property name="text">
+        <string>Ordenar ventanas</string>
+      </property>
+      <property name="icon">
+        <iconset resource="../assets/recursos.qrc"><normaloff>:/iconos/actualizar.png</normaloff>:/iconos/actualizar.png</iconset>
+      </property>
+      <property name="shortcut">
+        <string notr="true">Ctrl+R</string>
+      </property>
+      <property name="toolTip">
+        <string>Volver a acomodar todos los paneles</string>
+      </property>
+    </action>
+    <action name="actionGuiaRapida">
+      <property name="text">
+        <string>Guía rápida</string>
+      </property>
+      <property name="shortcut">
+        <string notr="true">F1</string>
+      </property>
+    </action>
+    <action name="actionDiagnostico">
+      <property name="text">
+        <string>Diagnóstico (Scapy y Npcap)</string>
+      </property>
+      <property name="icon">
+        <iconset resource="../assets/recursos.qrc"><normaloff>:/iconos/validar.png</normaloff>:/iconos/validar.png</iconset>
+      </property>
+    </action>
+    <action name="actionAcercaDe">
+      <property name="text">
+        <string>Acerca de</string>
+      </property>
+      <property name="icon">
+        <iconset resource="../assets/recursos.qrc"><normaloff>:/iconos/computadora_32.png</normaloff>:/iconos/computadora_32.png</iconset>
+      </property>
+    </action>
+  </widget>
+  <resources>
+    <include location="../assets/recursos.qrc"/>
+  </resources>
+  <connections/>
+</ui>

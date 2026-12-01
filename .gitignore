@@ -1,0 +1,7 @@
+*.pyc
+__pycache__/
+build/*.spec
+build/*.zip
+build/dist/
+build/venv/
+build/work/
